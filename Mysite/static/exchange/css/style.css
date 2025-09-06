@@ -1,0 +1,93 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f0819;
+
+}
+
+
+/* Оголошення */
+main {
+    padding: 20px;
+}
+
+.ads {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.ad-card {
+    margin-top: 55px;
+    background: linear-gradient(145deg, #1a1228 0%, #231936 100%);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(176, 101, 255, 0.05); 
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    color: #e0ddee;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
+    margin-bottom: -50px;
+}
+
+.ad-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(176, 101, 255, 0.3);
+    border: 1px solid rgba(176, 101, 255, 0.4);
+}
+
+.ad-card h2 {
+    font-size: 18px;
+    margin: 10px 0;
+    color: #d9c9ff;
+}
+
+.ad-card p {
+    font-size: 14px;
+    color: #b4a7c6;
+    margin-bottom: 10px;
+}
+
+.ad-card strong {
+    color: #9f7ff8;
+    font-weight: bold;
+}
+
+.ad-card small {
+    color: #7d6a99;
+    font-size: 12px;
+}
+
+h1 {
+    color: #d9c9ff;
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+select {
+    width: 200px;
+    margin-left: 20px;
+    margin-top: 5px;
+    padding: 1px;
+    border: 1px solid #3a145d9e;
+    border-radius: 5px;
+    background-color: #0000009c;
+    color: #764e8c;
+    font-family: Arial, sans-serif;
+    box-shadow: #6235a5 0px 0px 4px;
+    font-size: 16px;
+    outline: none;
+    transition: background-color 0.2s ease, color 0.3s ease;
+  }
+
+
+select option {
+    background-color: #0f0819;
+    color: #d9c9ff;
+}
+
+select:hover {
+    background-color: #1a1228;
+    color: #ba7ce0;
+}
+

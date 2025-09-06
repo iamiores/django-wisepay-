@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editing profile</title>
+    <link rel="stylesheet" href="{% static 'exchange/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'exchange/css/edt_profile.css' %}">
+</head>
+<body>
+    <nav class="navigation">
+        <input type="text" placeholder="Пошук...">
+        <div class="nav-links">
+            {% if request.user.is_staff %}
+                <!-- Навігація для Адміна -->
+                <a href="{% url 'home' %}">Головна</a>
+                <a href="{% url 'admin_chats' %}">Чати</a>
+                <a>Аналітика</a>
+            {% else %}
+                <!-- Навігація для юзера -->
+                <a href="{% url 'home' %}">Головна</a>
+                <a href="{% url 'chat_list' %}">Чати</a>
+                <a href="{% url 'finances' %}">Фінанси</a>
+                <a href="{% url 'my_ads' %}">Мої оголошення</a>
+            {% endif %}
+    
+            <div class="profile-link">
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'profile' %}">
+                        <img src="{{ request.user.avatar.url }}" alt=" " class="avatar">
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}">
+                        <img src="{% static 'media/user.png' %}" alt=" " class="avatar">
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="header">
+        <img src="{% static 'img/cyber.jpg' %}" alt="header" class="header-image">
+    </div>
+
+    <div class="profile-edit">
+        <h1>Редагування профілю</h1>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-submit">Зберегти</button>
+        </form>
+    </div>
+    
+</body>
+</html>

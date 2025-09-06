@@ -1,0 +1,91 @@
+{% load static %}
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'exchange/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'exchange/css/finances.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body>
+    <nav class="navigation">
+        <input type="text" placeholder="Пошук...">
+        <div class="nav-links">
+            {% if request.user.is_staff %}
+                <!-- Навігація для Адміна -->
+                <a href="{% url 'home' %}">Головна</a>
+                <a href="{% url 'admin_chats' %}">Чати</a>
+                <a>Аналітика</a>
+            {% else %}
+                <!-- Навігація для юзера -->
+                <a href="{% url 'home' %}">Головна</a>
+                <a href="{% url 'chat_list' %}">Чати</a>
+                <a href="{% url 'finances' %}">Фінанси</a>
+                <a href="{% url 'my_ads' %}">Мої оголошення</a>
+            {% endif %}
+    
+            <div class="profile-link">
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'profile' %}">
+                        <img src="{{ request.user.avatar.url }}" alt=" " class="avatar">
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}">
+                        <img src="{% static 'media/user.png' %}" alt=" " class="avatar">
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+
+    <h1><span class="material-symbols-outlined">finance</span>Фінанси</h1>
+    <p><strong>Баланс:</strong> {{ balance }} <span class="material-symbols-outlined">diamond_shine</span></p>
+
+    <h2>Мої покупки</h2>
+    <table>
+        <tr>
+            <th>Товар</th>
+            <th>Кількість</th>
+            <th>Ціна</th>
+            <th>Сума</th>
+            <th>Продавець</th>
+            <th>Дата</th>
+        </tr>
+        {% for order in purchases %}
+        <tr>
+            <td>{{ order.ad.title }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>{{ order.price }}</td>
+            <td>{{ order.total_price }}</td>
+            <td>{{ order.seller.username }}</td>
+            <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">Немає покупок</td></tr>
+        {% endfor %}
+    </table>
+
+    <h2>Мої продажі</h2>
+    <table>
+        <tr>
+            <th>Товар</th>
+            <th>Кількість</th>
+            <th>Ціна</th>
+            <th>Сума</th>
+            <th>Покупець</th>
+            <th>Дата</th>
+        </tr>
+        {% for order in sales %}
+        <tr>
+            <td>{{ order.ad.title }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>{{ order.price }}</td>
+            <td>{{ order.total_price }}</td>
+            <td>{{ order.buyer.username }}</td>
+            <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">Немає продажів</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

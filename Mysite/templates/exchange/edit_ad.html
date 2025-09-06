@@ -1,0 +1,50 @@
+{% load static %}
+<head>
+    <title>Редагування</title>
+    <link rel="stylesheet" href="{% static 'exchange/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'exchange/css/edit_ad.css' %}">
+</head>
+{% block content %}
+<body>
+    <nav class="navigation">
+        <input type="text" placeholder="Пошук...">
+        <div class="nav-links">
+            {% if request.user.is_staff %}
+                <!-- Навігація для Адміна -->
+                <a href="{% url 'home' %}">Головна</a>
+                <a href="{% url 'admin_chats' %}">Чати</a>
+                <a>Аналітика</a>
+            {% else %}
+                <!-- Навігація для юзера -->
+                <a href="{% url 'home' %}">Головна</a>
+                <a href="{% url 'chat_list' %}">Чати</a>
+                <a href="{% url 'finances' %}">Фінанси</a>
+                <a href="{% url 'my_ads' %}">Мої оголошення</a>
+            {% endif %}
+    
+            <div class="profile-link">
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'profile' %}">
+                        <img src="{{ request.user.avatar.url }}" alt=" " class="avatar">
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}">
+                        <img src="{% static 'media/user.png' %}" alt=" " class="avatar">
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="ad-edit">
+        <h1>Редагувати оголошення: {{ ad.title }}</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-submit">Зберегти</button>
+        </form>
+        <a href="{% url 'ad_detail' ad.id %}" style="color:#b065ff; text-decoration:underline; display:block; margin-top:20px;">Назад</a>
+    </div>
+    
+    {% endblock %}
+</body>

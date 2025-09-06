@@ -1,0 +1,134 @@
+<!-- <head>
+    <style>
+        .Boo {
+            animation: Boo 0.4s ease;
+            background-color: lightcoral;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: lightblue;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        @keyframes Boo {
+            0% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+            60% { transform: translateY(-5); }
+            100% { transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+    <button id="btn">Click me</button>
+    <script>
+        const btn = document.getElementById("btn");
+
+        btn.addEventListener("click", () => {
+            btn.classList.add("Boo");
+        });
+
+        btn.addEventListener("animationend", () => {
+            btn.classList.remove("Boo");
+        });
+
+
+        // let text = "I love js and python";
+        // console.log(text);
+        // console.log(`My name is ${text}`)
+        // console.log(text.length);
+        // console.log(text.toUpperCase());
+        // console.log(text.includes("love"));
+
+        // let number = [1, 2, 3, 4, 5];
+        // console.log(number.join(" "));
+        // console.log(number.reverse());
+        // console.log(number.map(x => x*2));
+        // console.log(number.filter(x => x%2 === 0));
+
+        // let a = 3;
+        // let b = "3";
+        // console.log(a==b);
+
+        // let day = 3;
+        // switch (day) {
+        //     case 1: console.log("Monday"); break;
+        //     case 2: console.log("Tuesday"); break;
+        //     case 3: console.log("Wednesday"); break;
+        //     case 4: console.log("Thursday"); break;
+        //     default: console("None");
+        // }
+
+        // console.log("Start")
+        // setTimeout(() => {
+        //     console.log("Sms will arrive in 2 seconds!");
+        // }, 2000);
+
+        // setInterval(() => {
+        //     console.log("Sms is arriving once in 1 second!");
+        // }, 1000);
+    </script>
+</body> -->
+
+<!-- <head>
+    <style>
+      .card {
+        position: relative;
+        width: 250px;
+        height: 150px;
+        border-radius: 12px;
+        background: #222;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        overflow: hidden; /* обрізаємо все зайве */
+        box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        transition: transform 0.3s ease;
+      }
+  
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -50%;
+        width: 10%;
+        height: 100%;
+        background: linear-gradient(
+          120deg,
+          transparent 0%,
+          rgba(149, 149, 149, 0.6) 50%,
+          transparent 100%
+        );
+        transform: skewX(-20deg);
+        opacity: 0; /* сховано спочатку */
+      }
+  
+      /* коли наводимо */
+      .card:hover::before {
+        opacity: 1;
+        animation: shine 1s linear forwards;
+      }
+      .card:hover {
+        box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+        transform: scale(1.05);
+      }
+  
+      @keyframes shine {
+        0% {
+          left: -50%;
+        }
+        100% {
+          left: 120%;
+        }
+      }
+    </style>
+  </head>
+  
+  <body>
+    <div class="card">✨ Card</div>
+  </body>
+   -->

@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Мої творіння</title>
+    <link rel="stylesheet" href="{% static 'exchange/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'exchange/css/my_ads.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body>
+    <nav class="navigation">
+        <input type="text" name="q" placeholder="Пошук...">
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Головна</a>
+            <a href="{% url 'chat_list' %}">Чати</a>
+            <a href="{% url 'finances' %}">Фінанси</a>
+            <a href="{% url 'my_ads' %}" class="active">Мої оголошення</a>
+            
+            <div class="profile-link">
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'profile' %}">
+                        <img src="{{ request.user.avatar.url }}" alt=" " class="avatar">
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}">
+                        <img src="{% static 'media/user.png' %}" alt=" " class="avatar">
+                    </a>
+                {% endif %}
+            </div>
+            
+        </div>
+    </nav>
+
+    <main>
+        <div class="info-btn">
+            <h1>Оголошення {{ request.user.username }}</h1>
+            <button id="openModal" onclick="openModal()" class="add">Створити оголошення</button>
+        </div>
+        <div class="ads">
+            {% for ad in ads %}
+                <a href="{% url 'ad_detail' ad.pk %}" class="ad-card" style="text-decoration:none; color:inherit;">
+                    {% if ad.image %}
+                        <img src="{{ ad.image.url }}" alt="{{ ad.title }}" style="max-width:100%; border-radius:8px;">
+                    {% endif %}
+                    <h2>{{ ad.title }}</h2>
+                    <p>{{ ad.description }}</p>
+                    <strong>{{ ad.price }} <span class="material-symbols-outlined">diamond_shine</span></strong><br>
+                    <small>Кількість: {{ ad.quantity }}</small><br>
+                </a>
+            {% empty %}
+                <p>Поки немає оголошень.</p>
+            {% endfor %}
+        </div>
+    </main>
+
+    <!-- Модальне вікно -->
+    <div id="addAdModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Створити оголошення</h2>
+            <form method="post" enctype="multipart/form-data" class="form-grid">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="button">Додати</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            let modal = document.getElementById("addAdModal");
+            let btn = document.getElementById("openModal");
+            let closeBtn = modal.querySelector(".close");
+        
+            function openModal() {
+                modal.style.display = "flex";
+                setTimeout(() => modal.classList.add("show"), 10); 
+                updatePrice();
+            }
+        
+            function closeModal() {
+                modal.classList.remove("show");
+                setTimeout(() => modal.style.display = "none", 300); 
+            }
+            
+            btn.addEventListener("click", openModal);  // відкриття вікна
+            closeBtn.addEventListener("click", closeModal);  // закриття вікна натискаючи на хрестик
+        
+            // натискаючи на будь-що поза модальним  вікном, воно закривається
+            window.addEventListener("click", function(event) {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+        
+        });
+    </script>
+</body>
+</html>

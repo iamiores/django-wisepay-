@@ -1,0 +1,96 @@
+.navigation {
+    background: linear-gradient(90deg, #1b0f2f 25%, #37245a 100%);
+    box-shadow: 0 4px 20px rgba(11, 0, 23, 0.4);
+    padding: 12px 25px;
+    margin: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;               
+    align-items: center;   
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+}
+
+.navigation a {
+    display: inline-block;
+    color: #c79fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+    padding: 8px 14px;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 60px;
+    transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease, text-shadow 0.3s ease;
+    text-align: center;
+}
+
+.navigation a:hover {
+    color: #fff;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: 2px solid #b065ff;
+    border-radius: 60px;
+    text-shadow: 0 0 8px #b065ff, 0 0 15px rgba(176, 101, 255, 0.7);
+}
+
+.navigation a.active {
+    background-color: rgba(175, 101, 255, 0.203);
+    color: white;
+    text-shadow:#d0a3ff 0 0 8px, rgba(190, 129, 255, 0.797) 0 0 15px;
+  }
+
+
+.navigation input {
+    float: left;
+    padding: 8px 12px;
+    width: 400px;
+    border: 2px solid #54248b;
+    border-radius: 50px;
+    background-color: rgba(27, 16, 40, 0.9);
+    color: #e0d4ff;
+    font-size: 15px;
+    outline-color:rgba(176, 101, 255, 0.6);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navigation input:focus {
+    border-color: #964fe2c0;
+    box-shadow: 0 0 12px #b065ff, 0 0 25px rgba(176, 101, 255, 0.6);
+}
+
+
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+
+.profile-link a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px; 
+    height: 100%; 
+}
+
+.avatar {
+    width: 30px;  
+    height: 30px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}

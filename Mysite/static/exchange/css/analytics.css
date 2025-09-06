@@ -1,0 +1,16 @@
+body {
+    font-family: 'Orbitron', sans-serif;
+    background-color: #1a0b2a;
+    color: #EDD6FF;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    text-shadow: 0 0 10px rgba(176,101,255,0.6);
+    margin-top: 20px;
+    font-size: 1.8rem;
+}
+
+

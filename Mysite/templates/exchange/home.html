@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Біржечка</title>
+    <link rel="stylesheet" href="{% static 'exchange/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'exchange/css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body>
+    <nav class="navigation">
+        <form method="get" action="">
+            <input type="text" placeholder="Пошук..." name="q" >
+        </form>
+        <div class="nav-links">
+            {% if request.user.is_staff %}
+                <!-- Навігація для Адміна -->
+                <a href="{% url 'home' %}" class="active">Головна</a>
+                <a href="{% url 'admin_chats' %}">Чати</a>
+                <a href="{% url 'analytics' %}">Аналітика</a>
+            {% else %}
+                <!-- Навігація для юзера -->
+                <a href="{% url 'home' %}" class="active">Головна</a>
+                <a href="{% url 'chat_list' %}">Чати</a>
+                <a href="{% url 'finances' %}">Фінанси</a>
+                <a href="{% url 'my_ads' %}">Мої оголошення</a>
+            {% endif %}
+    
+            <div class="profile-link">
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'profile' %}">
+                        <img src="{{ request.user.avatar.url }}" alt=" " class="avatar">
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}">
+                        <img src="{% static 'media/user.png' %}" alt=" " class="avatar">
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Список оголошень -->
+    <main>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <h1 style="margin: 0;">Останні оголошення</h1>
+            <form method="get" action="">
+                <select name="category" onchange="this.form.submit()">
+                    <option value="all" {% if selected_category == "all" %}selected{% endif %}>Всі категорії</option>
+                    {% for code, name in categories %}
+                        <option value="{{ code }}" {% if selected_category == code %}selected{% endif %}>{{ name }}</option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+
+        <div class="ads">
+            {% for ad in ads %}
+                <a href="{% url 'ad_detail' ad.pk %}" class="ad-card" style="text-decoration:none; color:inherit;">
+                    {% if ad.image %}
+                        <img src="{{ ad.image.url }}" alt="{{ ad.title }}" style="max-width:100%; border-radius:8px;">
+                    {% endif %}
+                    <h2>{{ ad.title }}</h2>
+                    <p>{{ ad.description }}</p>
+                    <strong>{{ ad.price }} <span class="material-symbols-outlined">diamond_shine</span></strong><br>
+                    <small>Кількість: {{ ad.quantity }}</small><br>
+                    <small>Автор: {{ ad.author.username }}</small>
+                </a>
+            {% empty %}
+                <p>Поки немає оголошень.</p>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>

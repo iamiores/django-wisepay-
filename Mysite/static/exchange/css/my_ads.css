@@ -1,0 +1,243 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f0819;
+
+}
+
+
+/* Оголошення */
+main {
+    padding: 20px;
+}
+
+.ads {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.ad-card {
+    margin-top: 55px;
+    background: linear-gradient(145deg, #1a1228 0%, #231936 100%);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(176, 101, 255, 0.05);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    color: #e0ddee;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
+    margin-bottom: -50px;
+}
+
+.ad-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(176, 101, 255, 0.3);
+    border: 1px solid rgba(176, 101, 255, 0.4);
+}
+
+.ad-card h2 {
+    font-size: 18px;
+    margin: 10px 0;
+    color: #d9c9ff;
+}
+
+.ad-card p {
+    font-size: 14px;
+    color: #b4a7c6;
+    margin-bottom: 10px;
+}
+
+.ad-card strong {
+    color: #9f7ff8;
+    font-weight: bold;
+}
+
+.ad-card small {
+    color: #7d6a99;
+    font-size: 12px;
+}
+
+h1 {
+    color: #d9c9ff;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.add {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #5f0d7d, #a628bf); 
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.5s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    text-decoration: none;
+    border:none;
+    font-size: 18px;
+    
+}
+
+.add:hover {
+    background: linear-gradient(135deg, #9521ac, #9521ac); 
+    box-shadow: 0 0 10px #771695ce;
+    transform: translateY(-5px);
+}
+
+.info-btn {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+
+
+
+.modal {
+    display: none; 
+    opacity: 0;   
+    pointer-events: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.show {
+    display: flex; 
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: rgba(111, 26, 154, 0.578);
+    border-radius: 15px;
+    padding: 25px 30px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.modal.show .modal-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.close {
+    float: right;
+    font-size: 26px;
+    font-weight: bold;
+    color: rgb(31, 2, 40);
+    cursor: pointer;
+    text-shadow: 0 0 8px rgba(227, 126, 255, 0.9);
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: #fff;
+}
+
+.modal-content h2 {
+    text-align: center;
+    color: #EDC2FF;
+    margin-bottom: 20px;
+    text-shadow: 0 0 8px rgba(167, 48, 200, 0.85);
+}
+
+.form-grid {
+    display: flex;
+    flex-direction: column; 
+    gap: 15px;
+}
+
+.form-grid label {
+    color: #EDD6FF;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.modal-content p {
+    margin: -5px;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+    width: 95%;
+    padding: 8px 9px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid #54248b;
+    background-color: rgba(37, 20, 57, 0.9);
+    color: #fff;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus {
+    border-color: #b065ff;
+    box-shadow: 0 0 12px #b065ff, 0 0 25px rgba(176,101,255,0.4);
+}
+
+.form-grid textarea {
+    min-height: 80px;
+    resize: none;
+}
+
+.form-grid input[type="file"] {
+    padding: 4px;
+    background-color: rgba(20, 10, 35, 0.9);
+    cursor: pointer;
+}
+
+.form-grid input[type="file"]::-webkit-file-upload-button {
+    background-color: #360652;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.form-grid input[type="file"]::-webkit-file-upload-button:hover {
+    background-color: #4a0b73;
+}
+
+.form-grid input[type="checkbox"] {
+    transform: scale(1.3);
+    accent-color: #b065ff;
+}
+
+.form-grid input[type="checkbox"]:focus {
+    box-shadow: none;
+}
+
+.modal-content button {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #5f0d7d, #a628bf); 
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.5s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    text-decoration: none;
+    border:none;
+    font-size: 18px;
+}
+
+.modal-content button:hover {
+    background: linear-gradient(135deg, #9521ac, #9521ac); 
+    box-shadow: 0 0 10px #771695ce;
+    transform: translateY(-2.5px);
+}

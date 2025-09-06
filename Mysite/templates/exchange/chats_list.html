@@ -1,0 +1,53 @@
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'exchange/nav.css' %}">
+<link rel="stylesheet" href="{% static 'exchange/css/chats_list.css' %}">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+<body>
+    <nav class="navigation">
+        <input type="text" placeholder="Пошук...">
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Головна</a>
+            <a class="active" href="{% url 'chat_list' %}">Чати</a>
+            <a href="{% url 'finances' %}">Фінанси</a>
+            <a href="{% url 'my_ads' %}">Мої оголошення</a>
+            <div class="profile-link">
+                {% if request.user.is_authenticated %}
+                    <a class="active" href="{% url 'profile' %}">
+                        <img src="{{ request.user.avatar.url }}" alt=" " class="avatar">
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}">
+                        <img src="{% static 'media/user.png' %}" alt=" " class="avatar">
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+</body>
+
+
+
+<h2><span class="material-symbols-outlined">forum</span> Мої чати</h2>
+
+{% if orders %}
+    <ul class="chat-list">
+        {% for order in orders %}
+            <li class="chat-item">
+                <a href="{% url 'ad_detail' order.ad.pk %}">
+                    <div class="chat-avatar">
+                        <img src="{{ order.partner_avatar }}" alt="avatar">
+                    </div>
+                    <div class="chat-info">
+                        <strong>{{ order.partner_name }}</strong>
+                        <p>{{ order.ad.title }}</p>
+                        <small>Статус: {{ order.get_status_display }}</small>
+                    </div>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Немає активних чатів.</p>
+{% endif %}
+{% endblock %}

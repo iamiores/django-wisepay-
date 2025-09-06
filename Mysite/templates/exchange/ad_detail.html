@@ -1,0 +1,252 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ ad.title }} — Покупка</title>
+    <link rel="stylesheet" href="{% static 'exchange/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'exchange/css/ad_detail.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+</head>
+<body>
+
+    <nav class="navigation">
+        <input type="text" placeholder="Пошук...">
+        <div class="nav-links">
+            {% if request.user.is_staff %}
+                <!-- Навігація для Адміна -->
+                <a href="{% url 'home' %}">Головна</a>
+                <a href="{% url 'admin_chats' %}">Чати</a>
+                <a>Аналітика</a>
+            {% else %}
+                <!-- Навігація для юзера -->
+                <a href="{% url 'home' %}">Головна</a>
+                <a href="{% url 'chat_list' %}">Чати</a>
+                <a href="{% url 'finances' %}">Фінанси</a>
+                <a href="{% url 'my_ads' %}">Мої оголошення</a>
+            {% endif %}
+    
+            <div class="profile-link">
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'profile' %}">
+                        <img src="{{ request.user.avatar.url }}" alt=" " class="avatar">
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}">
+                        <img src="{% static 'media/user.png' %}" alt=" " class="avatar">
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+
+
+<div class="ad-container">
+    <div class="ad-header">
+        <div class="ad-author">
+            <img src="{{ ad.author.avatar.url|default:'media/avatars/user.png' }}" alt="Аватар" class="author-avatar">
+            <div>
+                <h1>{{ ad.title }}</h1>
+                <p>Автор: {{ ad.author.username }}</p>
+            </div>
+        </div>
+        <div class="ad-actions">
+            <div class="ad-price">{{ ad.price }} <span class="material-symbols-outlined">diamond_shine</span></div>
+            {% if request.user == ad.author %}
+                <div class="ad-author-buttons">
+                    <button id="openEditModal" class="btn btn-edit"><span class="material-symbols-outlined">build</span> Редагувати</button>
+                    <form method="post" action="{% url 'delete_ad' ad.id %}" onsubmit="return confirm('Ви впевнені?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-delete"><span class="material-symbols-outlined">delete_forever</span> Видалити</button>
+                    </form>
+                </div>
+            {% else %}
+                <button id="openBuyModal" class="btn btn-buy"><span class="material-symbols-outlined">shopping_bag_speed</span> Купити</button>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="ad-main">
+        <div class="ad-info">
+            {% if ad.image %}
+                <img src="{{ ad.image.url }}" alt="{{ ad.title }}" class="ad-image">
+            {% endif %}
+            <p>{{ ad.description }}</p>
+        </div>
+
+        <div class="ad-chat">
+            <h3><span class="material-symbols-outlined">tooltip_2</span> Чат з продавцем</h3>
+
+            <div class="chat-box">
+
+            </div>
+
+            <form method="post" class="chat-form">
+                {% csrf_token %}
+                <input type="text" name="message" placeholder="Напишіть повідомлення..." required>
+                <button type="submit">Відправити</button>
+            </form>
+
+            {% if order and order.buyer == request.user and order.status == 'in_progress' %}
+                <form method="post" class="confirm-order-form">
+                    {% csrf_token %}
+                    <button type="submit" name="confirm_order" value="1" class="btn btn-confirm">
+                        <span class="material-symbols-outlined">done_outline</span> Підтвердити отримання
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div id="buyModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Купівля "{{ ad.title }}"</h2>
+        <form method="post" class="form-grid">
+            {% csrf_token %}
+            <label>Кількість:</label>
+            <input type="number" id="quantity" name="quantity" value="1" min="1" required>
+            <label>Вартість:</label>
+            <p id="totalPrice">{{ ad.price }}</p>
+            <button type="submit" class="button">Підтвердити покупку</button>
+        </form>
+    </div>
+</div>
+
+
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="document.getElementById('editModal').classList.remove('show')">&times;</span>
+        <h2>Редагувати оголошення</h2>
+        <form method="post" enctype="multipart/form-data" class="form-grid">
+            {% csrf_token %}
+            <input type="hidden" name="edit_ad" value="1">
+
+            <label for="title">Назва:</label>
+            <input type="text" id="title" name="title" value="{{ ad.title }}">
+
+            <label for="description">Опис:</label>
+            <textarea id="description" name="description">{{ ad.description }}</textarea>
+
+            <label for="price">Ціна:</label>
+            <input type="number" id="price" name="price" value="{{ ad.price }}" step="0.01">
+
+            <label for="quantity">Кількість:</label>
+            <input type="number" id="quantity" name="quantity" value="{{ ad.quantity }}" min="1">
+
+            <label for="image">Фото:</label>
+            <input type="file" id="image" name="image">
+
+            <label>
+                <input type="checkbox" name="is_active" {% if ad.is_active %}checked{% endif %}>
+                Активне оголошення
+            </label>
+
+            <button type="submit">Зберегти</button>
+        </form>
+    </div>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    function modalSetup(openBtnId, modalId) {
+        const modal = document.getElementById(modalId);
+        const btn = document.getElementById(openBtnId);
+        const closeBtn = modal.querySelector(".close");
+
+        btn?.addEventListener("click", () => {
+            modal.style.display = "flex";
+            setTimeout(() => modal.classList.add("show"), 10);
+        });
+        closeBtn.addEventListener("click", () => {
+            modal.classList.remove("show");
+            setTimeout(() => modal.style.display = "none", 300);
+        });
+        window.addEventListener("click", e => e.target === modal && closeBtn.click());
+    }
+
+    modalSetup("openBuyModal", "buyModal");
+    modalSetup("openEditModal", "editModal");
+
+    const pricePerUnit = parseFloat("{{ ad.price }}") || 0;
+    const quantityInput = document.getElementById("quantity");
+    const totalPriceEl = document.getElementById("totalPrice");
+
+    if (quantityInput) {
+        quantityInput.addEventListener("input", () => {
+            totalPriceEl.textContent = (quantityInput.value * pricePerUnit).toFixed(2);
+        });
+    }
+
+    const chatBox = document.querySelector(".chat-box");
+    const chatForm = document.querySelector(".chat-form");
+    const chatInput = chatForm.querySelector("input[name='message']");
+    const orderId = "{{ order.id }}";
+    let lastMessageId = 0;
+
+    function addMessage(msg) {
+        if (document.getElementById(`msg-${msg.id}`)) return; 
+
+        const div = document.createElement("div");
+        div.className = msg.sender === "{{ request.user.username }}" 
+            ? "chat-message my-message" 
+            : "chat-message their-message";
+        div.id = `msg-${msg.id}`;
+        div.innerHTML = `<strong>${msg.sender}</strong>: ${msg.text}`;
+
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        lastMessageId = Math.max(lastMessageId, msg.id);
+    }
+
+    async function fetchMessages() {
+        try {
+            const res = await fetch(`/chat/${orderId}/messages/?after=${lastMessageId}`);
+            const data = await res.json();
+
+            if (data.messages && data.messages.length > 0) {
+                data.messages.forEach(addMessage);
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    setInterval(fetchMessages, 2000);
+    fetchMessages();
+
+    chatForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const text = chatInput.value.trim();
+        if (!text) return;
+
+        const formData = new FormData();
+        formData.append('text', text);
+        formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+
+        try {
+            const res = await fetch(`/chat/${orderId}/send/`, {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+
+            if (!data.error) addMessage(data);
+            chatInput.value = '';
+        } catch (err) {
+            console.error(err);
+        }
+    });
+
+
+});
+</script>
+
+</body>
+</html>

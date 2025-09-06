@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профіль</title>
+    <link rel="stylesheet" href="{% static 'exchange/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'exchange/css/profile.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body>
+    <nav class="navigation">
+        <input type="text" placeholder="Пошук...">
+        <div class="nav-links">
+            {% if request.user.is_staff %}
+                <!-- Навігація для Адміна -->
+                <a href="{% url 'home' %}">Головна</a>
+                <a href="{% url 'admin_chats' %}">Чати</a>
+                <a href="{% url 'analytics' %}">Аналітика</a>
+            {% else %}
+                <!-- Навігація для юзера -->
+                <a href="{% url 'home' %}">Головна</a>
+                <a href="{% url 'chat_list' %}">Чати</a>
+                <a href="{% url 'finances' %}">Фінанси</a>
+                <a href="{% url 'my_ads' %}">Мої оголошення</a>
+            {% endif %}
+    
+            <div class="profile-link">
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'profile' %}" class="active">
+                        <img src="{{ request.user.avatar.url }}" alt=" " class="avatar">
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}">
+                        <img src="{% static 'media/user.png' %}" alt=" " class="avatar">
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    
+    <div class="header">
+        <img src="{% static 'img/cyber.jpg' %}" alt="header" class="header-image">
+    </div>
+    
+    <div class="profile-info">
+        <div class="avatar-container">
+            <img src="{{ request.user.avatar.url }}" alt="Аватар" class="profile-avatar">
+        </div>
+        <h1>{{ user }}</h1>
+
+        <div class="user-details">
+            <div class="row">
+                <strong class="first">Баланс:</strong>
+                <p class="second">{{ balance }} <span class="material-symbols-outlined">diamond_shine</span>
+            </div>
+            <div class="row">
+                <strong class="first">Email: </strong>
+                <p class="second">{{ email }}</p>
+            </div>
+        </div>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {% if message.tags == 'success' %}
+                        <span class="material-symbols-outlined">check_circle</span>
+                    {% elif message.tags == 'error' %}
+                        <span class="material-symbols-outlined">error</span>
+                    {% endif %}
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'apply_promo' %}" class="promo-code">
+            {% csrf_token %}
+            <input type="text" name="promo" placeholder="Введіть промокод">
+            <button type="submit">Активувати</button>
+        </form>
+
+        <div class="actions">
+            <a href="{% url 'edit_profile' %}" class="btn">Редагувати профіль</a>
+            <a href="{% url 'logout' %}" class="btn">Вийти</a>
+        </div>
+    </div>
+</body>
+</html>

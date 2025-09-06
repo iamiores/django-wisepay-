@@ -1,0 +1,102 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+body {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.register-container {
+    max-width: 500px;
+    width: 90%;
+    padding: 40px 30px;
+    background-color: #1a0f2ae9;
+    border-radius: 16px;
+    box-shadow: 0 6px 8px rgba(36, 6, 62, 0.355);
+    transition: box-shadow 0.3s ease;
+    overflow-y: auto;
+    max-height: 95vh;
+}
+
+.register-container:hover {
+    box-shadow: 0 16px 16px rgba(36, 6, 62, 0.355);
+}
+
+.register-container h2 {
+    text-align: center;
+    color: #ead1ff;
+    text-shadow: 0 0 12px #cd82ff;
+    font-size: 2rem;
+}
+
+.register-container label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #ba57db;
+}
+
+.register-container input,
+.register-container textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #54248b;
+    border-radius: 8px;
+    background-color: rgba(27, 16, 40, 0.9);
+    color: #ffffff;
+    font-size: 1rem;
+    transition: border 0.3s ease, background-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.register-container input:focus,
+.register-container textarea:focus {
+    border-color: #964fe2c0;
+    outline: none;
+}
+
+.register-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #4d1469;
+    color: #fff;
+    text-shadow: #fff 0px 0px 3px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.register-container button:hover {
+    background-color: #7a2699;
+    transform: translateY(-2px);
+}
+
+.register-container .helptext,
+.register-container li {
+    font-size: 0.8rem;
+    color: #a94fbfd8;
+    margin-top: -2px;
+}
+
+.register-container .login-link p {
+    text-align: center;
+    margin-top: 20px;
+    color: #8c3bbb;
+}
+
+.register-container .login-link a {
+    color: #c35bcf;
+}
+

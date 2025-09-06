@@ -1,0 +1,59 @@
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'exchange/nav.css' %}">
+<link rel="stylesheet" href="{% static 'exchange/css/chats_list.css' %}">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+<body>
+    <nav class="navigation">
+        <input type="text" placeholder="Пошук...">
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Головна</a>
+            <a class="active" href="{% url 'admin_chats' %}">Чати</a>
+            <a href="{% url 'analytics' %}">Аналітика</a>
+            <div class="profile-link">
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'profile' %}">
+                        {% if request.user.avatar %}
+                            <img src="{{ request.user.avatar.url }}" alt=" " class="avatar">
+                        {% else %}
+                            <img src="{% static 'media/user.png' %}" alt=" " class="avatar">
+                        {% endif %}
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}">
+                        <img src="{% static 'media/user.png' %}" alt=" " class="avatar">
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+</body>
+
+<h2><span class="material-symbols-outlined">supervisor_account</span> Усі чати</h2>
+
+{% if orders %}
+    <ul class="chat-list">
+        {% for order in orders %}
+            <li class="chat-item">
+                <a href="{% url 'admin_chat_detail' order.id %}">
+                    <div class="chat-avatar">
+                        {% if order.ad.image %}
+                            <img src="{{ order.ad.image.url }}" alt="ad image">
+                        {% else %}
+                            <img src="{% static 'media/no-image.png' %}" alt="no image">
+                        {% endif %}
+                    </div>
+                    <div class="chat-info">
+                        <strong>{{ order.buyer.username }} ↔ {{ order.seller.username }}</strong>
+                        <p>{{ order.ad.title }}</p>
+                        <small>Статус: {{ order.get_status_display }}</small>
+                    </div>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Немає активних чатів.</p>
+{% endif %}
+{% endblock %}
